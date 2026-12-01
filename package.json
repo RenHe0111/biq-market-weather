@@ -1,0 +1,43 @@
+{
+  "name": "biq-market-weather",
+  "version": "1.0.0",
+  "description": "A Vercel AI SDK agent that buys its own market data from the Blockchain IQ x402 API with a hard USDC budget, and turns it into a market weather report.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "free-check": "tsx src/cli/free-check.ts",
+    "paid-call:dry": "tsx src/cli/paid-call.ts --dry-run",
+    "paid-call": "tsx src/cli/paid-call.ts",
+    "agent": "tsx src/cli/agent.ts",
+    "check-secrets": "tsx src/cli/check-secrets.ts"
+  },
+  "author": "Ren He <renhe.dev@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.126",
+    "@solana/kit": "^8.6.0",
+    "@x402/core": "^2.32.0",
+    "@x402/fetch": "^2.32.0",
+    "@x402/svm": "^2.32.0",
+    "ai": "^7.0.186",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "keywords": [
+    "x402",
+    "vercel-ai-sdk",
+    "solana",
+    "usdc",
+    "blockchain-iq",
+    "agent"
+  ]
+}
