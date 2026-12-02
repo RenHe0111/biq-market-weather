@@ -9,6 +9,8 @@ in, and an itemised receipt with the on-chain signature behind every paid figure
 Entry for the Blockchain IQ Happy Holidays Build Contest, **Vercel AI SDK slot**.
 
 > **Blockchain IQ referral:** the data in this project comes from [Blockchain IQ](https://www.blockchainiq.co/pricing?ref=renhe0111) — if you subscribe through [this link](https://www.blockchainiq.co/pricing?ref=renhe0111), the author earns referral pay at no extra cost to you. ([Partner page](https://www.blockchainiq.co/partners/renhe0111))
+>
+> **Full catalogue:** all 60 Blockchain IQ x402 resources, with prices, are listed in [CATALOG.md](CATALOG.md) ([live catalogue](https://www.blockchainiq.co/api/x402/v1?partner=renhe)). This project is a Blockchain IQ Listing Partner: its requests carry the `x-biq-partner: renhe` header, which never changes the price.
 
 ```
 MARKET WEATHER  as of 2026-12-01T01:00:00.000Z
@@ -35,7 +37,7 @@ No SOL is needed: Blockchain IQ's facilitator pays the network fee.
 git clone <this repo> biq-market-weather
 cd biq-market-weather
 npm ci
-npm test                  # 33 offline tests, mocked 402 flow, spends nothing
+npm test                  # 36 offline tests, mocked 402 flow, spends nothing
 npm run free-check        # live, free: sample + free dashboards + the brief's price (no payment)
 npm run paid-call:dry     # live: shows the exact 402 price and payee, pays nothing
 
@@ -95,7 +97,7 @@ Built on the official x402 v2 client packages (`@x402/fetch`, `@x402/core`, `@x4
 
 1. Request the resource. On **HTTP 402**, read the `PAYMENT-REQUIRED` header.
 2. **Policy:** keep only `exact` / Solana mainnet / USDC (`EPjF...Dt1v`) / Blockchain IQ's published payee
-   (`473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf`). Anything else is refused before signing.
+   (`HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu`). Anything else is refused before signing.
 3. **Price check:** each call states what it should cost. If the 402 asks for more, nothing is signed.
 4. **Budget:** the amount is reserved against a per-call cap and a session cap, then committed only after the
    server settles. x402 spend controls are set to the same cap as a second line of defence.
@@ -124,7 +126,7 @@ Built on the official x402 v2 client packages (`@x402/fetch`, `@x402/core`, `@x4
 
 ## Tests
 
-`npm test` runs 33 offline tests with an in-memory Blockchain IQ mock that issues real x402 `PAYMENT-REQUIRED` /
+`npm test` runs 36 offline tests with an in-memory Blockchain IQ mock that issues real x402 `PAYMENT-REQUIRED` /
 `PAYMENT-RESPONSE` headers and a fake signer, so no key and no money are involved. They cover the full
 402 -> pay -> retry flow, rail selection, price, payee and asset refusal, per-call and session budgets,
 concurrency, refused payments, no-retry-after-payment, transient retries, the AI SDK tools, and an agent run with
@@ -149,6 +151,7 @@ src/
   compact.ts    shrinks free dashboards for model context
   cli/          free-check, paid-call, agent, check-secrets
 test/           vitest suites + Blockchain IQ mock
+CATALOG.md      all 60 Blockchain IQ x402 resources with prices
 ```
 
 ## License
