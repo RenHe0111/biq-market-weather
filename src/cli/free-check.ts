@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * Free smoke test: no wallet, no payment. Confirms the API is reachable and shows
  * what the catalog says the paid call will cost.
