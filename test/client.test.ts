@@ -136,7 +136,7 @@ describe("free calls and quotes", () => {
     const client = new BiqClient({ fetch: api.fetch });
     const q = await client.quote("/api/x402/v1/brief");
     expect(q.amountUsd).toBe("$0.01");
-    expect(q.solana?.payTo).toBe("473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf");
+    expect(q.solana?.payTo).toBe("HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu");
     expect(api.calls.every((c) => !c.paid)).toBe(true);
   });
 });
