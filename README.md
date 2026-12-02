@@ -28,6 +28,24 @@ Explorer:    https://solscan.io/tx/<signature>
 ```
 (illustrative numbers)
 
+## Use it in your own project
+
+Install straight from GitHub (it builds itself on install):
+
+```bash
+npm install github:RenHe0111/biq-market-weather
+npx biq-weather-check     # live, free: checks the API and shows the brief's price, pays nothing
+```
+
+```ts
+import { BiqClient } from "biq-market-weather";
+
+const client = new BiqClient();                       // free calls work without a wallet
+const sample = await client.getFree("/api/x402/v1/sample");
+```
+
+Paid calls need a wallet and a `Budget`; see `src/cli/paid-call.ts` for the full pattern.
+
 ## Quick start (no LLM key needed)
 
 Requirements: Node.js 20.19 or newer, and a Solana wallet holding at least **$0.01 USDC** on mainnet.

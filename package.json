@@ -2,7 +2,27 @@
   "name": "biq-market-weather",
   "version": "1.0.0",
   "description": "A Vercel AI SDK agent that buys its own market data from the Blockchain IQ x402 API with a hard USDC budget, and turns it into a market weather report.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "biq-weather-check": "dist/cli/free-check.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CATALOG.md",
+    "LICENSE"
+  ],
   "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test && npm run build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "free-check": "tsx src/cli/free-check.ts",
@@ -39,5 +59,13 @@
     "usdc",
     "blockchain-iq",
     "agent"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RenHe0111/biq-market-weather.git"
+  },
+  "homepage": "https://github.com/RenHe0111/biq-market-weather#readme",
+  "bugs": {
+    "url": "https://github.com/RenHe0111/biq-market-weather/issues"
+  }
 }
