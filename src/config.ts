@@ -5,6 +5,14 @@
 
 export const BIQ_BASE_URL = "https://www.blockchainiq.co";
 
+/**
+ * Blockchain IQ Listing Partner tag for this project. Sent as the
+ * `x-biq-partner` header on every request; it never changes the price.
+ * Override with BIQ_PARTNER_TAG, or set it to an empty string to send none.
+ */
+export const BIQ_PARTNER_TAG = "renhe";
+export const BIQ_PARTNER_HEADER = "x-biq-partner";
+
 /** CAIP-2 id of Solana mainnet, as used by x402 v2. */
 export const SOLANA_MAINNET = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
 
@@ -16,9 +24,12 @@ export const USDC_DECIMALS = 6;
 
 /**
  * Blockchain IQ's published Solana payTo address. A 402 that asks us to pay
- * anyone else is refused before anything is signed.
+ * anyone else is refused before anything is signed. Blockchain IQ rotated this
+ * address in its catalog (paymentRails) by 2026-12-02; the previous one was
+ * 473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf. If paid calls start being refused,
+ * compare with https://www.blockchainiq.co/api/x402/v1 and update here.
  */
-export const BIQ_SOLANA_PAY_TO = "473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf";
+export const BIQ_SOLANA_PAY_TO = "HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu";
 
 export const SOLSCAN_TX = (signature: string) => `https://solscan.io/tx/${signature}`;
 

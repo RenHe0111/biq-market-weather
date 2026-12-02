@@ -4,6 +4,8 @@ import { decodePaymentRequiredHeader } from "@x402/core/http";
 import { Budget, BudgetError, atomicToUsd, usdToAtomic } from "./budget.js";
 import {
   BIQ_BASE_URL,
+  BIQ_PARTNER_TAG,
+  BIQ_PARTNER_HEADER,
   BIQ_SOLANA_PAY_TO,
   SOLANA_MAINNET,
   SOLSCAN_TX,
@@ -83,6 +85,8 @@ export interface BiqClientOptions {
   retryBaseMs?: number;
   sleep?: (ms: number) => Promise<void>;
   onReceipt?: (receipt: Receipt) => void;
+  /** Listing Partner tag sent as `x-biq-partner` (default "renhe"; "" sends none). Never changes the price. */
+  partnerTag?: string;
 }
 
 interface CallState {
@@ -115,6 +119,7 @@ export class BiqClient {
   private readonly retryBaseMs: number;
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly onReceipt?: (r: Receipt) => void;
+  private readonly partnerTag: string;
   private current: CallState | null = null;
   private lock: Promise<unknown> = Promise.resolve();
 
@@ -129,6 +134,7 @@ export class BiqClient {
     this.retryBaseMs = opts.retryBaseMs ?? 500;
     this.sleep = opts.sleep ?? realSleep;
     this.onReceipt = opts.onReceipt;
+    this.partnerTag = (opts.partnerTag ?? process.env.BIQ_PARTNER_TAG ?? BIQ_PARTNER_TAG).trim();
 
     if (opts.solanaScheme) {
       const client = new x402Client()
@@ -203,6 +209,12 @@ export class BiqClient {
     s.selected = req;
   }
 
+  private headers(): Record<string, string> {
+    const h: Record<string, string> = { accept: "application/json" };
+    if (this.partnerTag) h[BIQ_PARTNER_HEADER] = this.partnerTag;
+    return h;
+  }
+
   private url(path: string, query?: Record<string, string | number | undefined>) {
     const u = new URL(path, this.baseUrl + "/");
     for (const [k, v] of Object.entries(query ?? {})) if (v !== undefined) u.searchParams.set(k, String(v));
@@ -236,7 +248,7 @@ export class BiqClient {
     for (let attempt = 0; ; attempt++) {
       let res: Response;
       try {
-        res = await this.fetchImpl(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(this.timeoutMs) });
+        res = await this.fetchImpl(url, { headers: this.headers(), signal: AbortSignal.timeout(this.timeoutMs) });
       } catch (e) {
         if (attempt < this.retries) {
           await this.retryDelay(attempt);
@@ -258,7 +270,7 @@ export class BiqClient {
 
   /** Ask for the price without paying: returns the Solana option from the 402. */
   async quote(path: string, query?: Record<string, string | number | undefined>): Promise<Quote> {
-    const res = await this.fetchImpl(this.url(path, query), { headers: { accept: "application/json" }, signal: AbortSignal.timeout(this.timeoutMs) });
+    const res = await this.fetchImpl(this.url(path, query), { headers: this.headers(), signal: AbortSignal.timeout(this.timeoutMs) });
     await res.body?.cancel();
     if (res.status !== 402) throw new BiqError(`${path} did not ask for payment (HTTP ${res.status}).`, res.status);
     const header = res.headers.get("payment-required");
@@ -288,7 +300,7 @@ export class BiqClient {
       this.current = state;
       let res: Response;
       try {
-        res = await this.paidFetch!(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(this.paidTimeoutMs) });
+        res = await this.paidFetch!(url, { headers: this.headers(), signal: AbortSignal.timeout(this.paidTimeoutMs) });
       } catch (e) {
         this.current = null;
         if (state.error) {
