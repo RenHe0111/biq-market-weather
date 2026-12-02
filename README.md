@@ -8,7 +8,7 @@ in, and an itemised receipt with the on-chain signature behind every paid figure
 
 Entry for the Blockchain IQ Happy Holidays Build Contest, **Vercel AI SDK slot**.
 
-> **Blockchain IQ referral:** the data in this project comes from [Blockchain IQ](https://www.blockchainiq.co/pricing?ref=renhe01111) — if you subscribe through [this link](https://www.blockchainiq.co/pricing?ref=renhe01111), the author earns referral pay at no extra cost to you. ([Partner page](https://www.blockchainiq.co/partners/renhe01111))
+> **Blockchain IQ referral:** the data in this project comes from [Blockchain IQ](https://www.blockchainiq.co/pricing?ref=renhe0111) — if you subscribe through [this link](https://www.blockchainiq.co/pricing?ref=renhe0111), the author earns referral pay at no extra cost to you. ([Partner page](https://www.blockchainiq.co/partners/renhe0111))
 
 ```
 MARKET WEATHER  as of 2026-12-01T01:00:00.000Z
