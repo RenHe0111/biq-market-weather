@@ -30,12 +30,14 @@ Explorer:    https://solscan.io/tx/<signature>
 
 ## Use it in your own project
 
-Install straight from GitHub (it builds itself on install):
+Install from npm ([biq-market-weather](https://www.npmjs.com/package/biq-market-weather)):
 
 ```bash
-npm install github:RenHe0111/biq-market-weather
+npm install biq-market-weather
 npx biq-weather-check     # live, free: checks the API and shows the brief's price, pays nothing
 ```
+
+Or straight from GitHub (it builds itself on install): `npm install github:RenHe0111/biq-market-weather`
 
 ```ts
 import { BiqClient } from "biq-market-weather";
